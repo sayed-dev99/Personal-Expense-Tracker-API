@@ -1,14 +1,14 @@
 {
   "name": "personal-expense-tracker-api",
   "version": "1.0.0",
-  "description": "Authenticated REST API for a personal expense tracker using Express, MongoDB, and Mongoose.",
+  "description": "Authenticated REST API for a personal expense tracker using Express, MongoDB, and Mongoose",
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
     "dev": "node --watch src/app.js"
   },
   "keywords": [],
-  "author": "SAYED",
+  "author": "SAYED JAFFAR",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
