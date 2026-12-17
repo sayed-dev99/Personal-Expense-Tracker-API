@@ -3,9 +3,11 @@ const User = require('../models/user')
 const Expense = require('../models/expense')
 const auth = require('../middleware/auth')
 
+// Router configuration
 const router = express.Router()
 const allowedProfileUpdates = ['username', 'age', 'monthlyBudget', 'password']
 
+// User registration and login
 router.post('/users', async (req, res) => {
   try {
     const user = new User(req.body)
@@ -27,6 +29,9 @@ router.post('/login', async (req, res) => {
   }
 })
 
+
+
+// Profile management
 router.get('/profile', auth, (req, res) => {
   res.status(200).send(req.user)
 })
@@ -57,6 +62,9 @@ router.delete('/profile', auth, async (req, res) => {
   }
 })
 
+
+
+// Session management
 router.delete('/logout', auth, async (req, res) => {
   try {
     req.user.tokens = req.user.tokens.filter((token) => token !== req.token)
@@ -76,5 +84,8 @@ router.delete('/logoutAll', auth, async (req, res) => {
     res.status(500).send({ error: error.message })
   }
 })
+
+
+
 
 module.exports = router
